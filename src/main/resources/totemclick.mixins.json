@@ -1,1 +1,7 @@
-
+{
+  "required": true,
+  "package": "com.totemclick.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["HandledScreenAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}
