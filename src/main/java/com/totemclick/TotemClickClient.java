@@ -1,4 +1,3 @@
-
 package com.totemclick;
 
 import com.totemclick.mixin.HandledScreenAccessor;
@@ -28,12 +27,14 @@ public class TotemClickClient implements ClientModInitializer {
 
                 int idx = slot.getIndex();
                 if (idx < 9 || idx > 35) return true;
-                if (!slot.getStack().isOf(Items.TOTEM_OF_UNDYING)) return true 
-                                    if (mc.player.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
+                if (!slot.getStack().isOf(Items.TOTEM_OF_UNDYING)) return true;
+
+                if (mc.player.getOffHandStack().isOf(Items.TOTEM_OF_UNDYING)) {
                     mc.interactionManager.clickSlot(hs.getScreenHandler().syncId, slot.id, 0,
                             SlotActionType.QUICK_MOVE, mc.player);
                     return false;
                 }
+
                 mc.interactionManager.clickSlot(hs.getScreenHandler().syncId, slot.id, 40,
                         SlotActionType.SWAP, mc.player);
                 return false;
